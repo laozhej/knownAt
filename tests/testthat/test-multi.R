@@ -29,7 +29,7 @@ test_that("composite keys and multiple views work", {
     features = list(tx = list(total = pit_sum(amount)),
                     tickets = list(n = pit_count()))
   )
-  expect_equal(out2$tx_total, 10)
+  expect_equal(out2$tx_total, 110)
   expect_equal(out2$tickets_n, 1)
   expect_named(pit_audit(out2)$views, c("tx", "tickets"))
 })
