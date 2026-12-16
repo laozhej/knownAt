@@ -1,5 +1,10 @@
 # Changelog
 
+## knownAt (development version)
+
+- Python: DuckDB backend `pit_build_duckdb()` computes dual-clock
+  features in SQL over DuckDB tables. Python version 0.2.1.
+
 ## knownAt 0.2.1
 
 - R: composite entity keys (`key = c(a, b)`) and multiple views in one
