@@ -2,6 +2,8 @@
 
 ## knownAt (development version)
 
+- Example dataset `late_arriving` (closes
+  [\#16](https://github.com/umeshtharukaofficial/knownAt/issues/16)).
 - R: online
   [`pit_predict_one()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_predict_one.md),
   matching Python.

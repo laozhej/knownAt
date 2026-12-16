@@ -32,6 +32,11 @@
 - [`pit_explain()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_explain.md)
   : Explain a Point-in-Time Build Plan
 
+## Data
+
+- [`late_arriving`](https://umeshtharukaofficial.github.io/knownAt/reference/late_arriving.md)
+  : Late-arriving transactions (example data)
+
 ## Package
 
 - [`knownAt`](https://umeshtharukaofficial.github.io/knownAt/reference/knownAt-package.md)
