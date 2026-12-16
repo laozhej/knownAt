@@ -335,7 +335,15 @@ new_build_plan <- function(view, at_name, by_name, features,
 pit_build <- function(spine, view, at, features, by = NULL, safety_lag = 0,
                       strict = TRUE) {
   if (inherits(view, "pit_view")) {
-    return(pit_build_one(spine, view, at, features, by = by,
+    at_name <- resolve_data_column(substitute(at), as.data.frame(spine),
+                                   "at", parent.frame())
+    if (is.null(substitute(by))) {
+      return(pit_build_one(spine, view, at_name, features,
+                           safety_lag = safety_lag, strict = strict))
+    }
+    by_names <- resolve_key_columns(substitute(by), as.data.frame(spine),
+                                    "by", parent.frame())
+    return(pit_build_one(spine, view, at_name, features, by = by_names,
                          safety_lag = safety_lag, strict = strict))
   }
   if (!is.list(view) || !length(view) || is.null(names(view)) ||
