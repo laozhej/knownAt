@@ -6,7 +6,8 @@ row identifier of an in-memory event table.
 ## Usage
 
 ``` r
-pit_view(data, key, event_time, known_time, row_id = NULL, name = NULL)
+pit_view(data, key, event_time, known_time, row_id = NULL, name = NULL,
+  revisions = FALSE)
 ```
 
 ## Arguments
@@ -37,6 +38,12 @@ pit_view(data, key, event_time, known_time, row_id = NULL, name = NULL)
 - name:
 
   Optional short name for plans and diagnostics.
+
+- revisions:
+
+  Logical; if `TRUE`, rows sharing a `row_id` are treated as revisions
+  of one physical row and only the latest known version is kept. Default
+  `FALSE`.
 
 ## Value
 

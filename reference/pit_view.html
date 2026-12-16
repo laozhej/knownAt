@@ -47,29 +47,42 @@ identifier of an in-memory event table.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pit_view</span><span class="op">(</span><span class="va">data</span>, <span class="va">key</span>, <span class="va">event_time</span>, <span class="va">known_time</span>, row_id <span class="op">=</span> <span class="cn">NULL</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pit_view</span><span class="op">(</span><span class="va">data</span>, <span class="va">key</span>, <span class="va">event_time</span>, <span class="va">known_time</span>, row_id <span class="op">=</span> <span class="cn">NULL</span>, name <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  revisions <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
 <dd><p>A data frame or data-frame subclass containing immutable event rows.</p></dd>
 
-  <dt id="arg-key">key<a class="anchor" aria-label="anchor" href="#arg-key"></a></dt>
+
+<dt id="arg-key">key<a class="anchor" aria-label="anchor" href="#arg-key"></a></dt>
 <dd><p>Bare entity-key column name, one string, or <code>c(...)</code> for a composite key.</p></dd>
 
-  <dt id="arg-event-time">event_time<a class="anchor" aria-label="anchor" href="#arg-event-time"></a></dt>
+
+<dt id="arg-event-time">event_time<a class="anchor" aria-label="anchor" href="#arg-event-time"></a></dt>
 <dd><p>Bare <code>Date</code> or <code>POSIXct</code> column describing when the event occurred.</p></dd>
 
-  <dt id="arg-known-time">known_time<a class="anchor" aria-label="anchor" href="#arg-known-time"></a></dt>
+
+<dt id="arg-known-time">known_time<a class="anchor" aria-label="anchor" href="#arg-known-time"></a></dt>
 <dd><p>Bare <code>Date</code> or <code>POSIXct</code> column describing when the row became available.</p></dd>
 
-  <dt id="arg-row-id">row_id<a class="anchor" aria-label="anchor" href="#arg-row-id"></a></dt>
+
+<dt id="arg-row-id">row_id<a class="anchor" aria-label="anchor" href="#arg-row-id"></a></dt>
 <dd><p>Optional bare column or string containing a non-missing physical-row identifier unique within entity.</p></dd>
 
-  <dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
+
+<dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
 <dd><p>Optional short name for plans and diagnostics.</p></dd>
+
+
+<dt id="arg-revisions">revisions<a class="anchor" aria-label="anchor" href="#arg-revisions"></a></dt>
+<dd><p>Logical; if <code>TRUE</code>, rows sharing a <code>row_id</code> are
+treated as revisions of one physical row and only the latest known version
+is kept. Default <code>FALSE</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
