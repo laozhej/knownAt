@@ -209,7 +209,7 @@ unavailable on the runner).
 Contributions are welcome - start with a [good first
 issue](https://github.com/umeshtharukaofficial/knownAt/labels/good%20first%20issue)
 and see
-[CONTRIBUTING.md](https://umeshtharukaofficial.github.io/knownAt/CONTRIBUTING.md).
+[CONTRIBUTING.md](https://github.com/umeshtharukaofficial/knownAt/blob/main/CONTRIBUTING.md).
 Questions go in
 [Discussions](https://github.com/umeshtharukaofficial/knownAt/discussions).
 Documentation lives at
@@ -223,8 +223,8 @@ contributors](https://contrib.rocks/image?repo=umeshtharukaofficial/knownAt)](ht
 ## Python
 
 A Python port lives in
-[`python/`](https://umeshtharukaofficial.github.io/knownAt/python/) in
-this repository:
+[`python/`](https://github.com/umeshtharukaofficial/knownAt/tree/main/python)
+in this repository:
 
 ``` bash
 pip install knownat
