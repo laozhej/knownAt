@@ -2,6 +2,8 @@
 
 ## knownAt (development version)
 
+- Python: calendar windows, e.g. window=‘1 calendar month’. Python
+  version 0.2.4.
 - Python: online single-row API `pit_predict_one()`. Python version
   0.2.3.
 - Python: revisions support - `pit_view(..., revisions=True)` keeps only
