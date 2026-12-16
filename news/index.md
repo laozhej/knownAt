@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- R: composite entity keys (`key = c(a, b)`) and multiple views in one
+  [`pit_build()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_build.md)
+  call, with per-view audit.
 - Python: composite entity keys (`key=[...]`) and multiple views in one
   [`pit_build()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_build.md)
   call, with per-view audit. Python version 0.2.0.

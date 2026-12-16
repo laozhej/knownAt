@@ -65,7 +65,7 @@ optional lookback-window cutoffs independently for every spine row.</p>
 <dd><p>A data frame with one row per historical prediction or label.</p></dd>
 
   <dt id="arg-view">view<a class="anchor" aria-label="anchor" href="#arg-view"></a></dt>
-<dd><p>A <code><a href="pit_view.html">pit_view()</a></code> object.</p></dd>
+<dd><p>A <code><a href="pit_view.html">pit_view()</a></code> object or a named list of views. With multiple views, <code>features</code> is a named list of feature lists and output columns are prefixed.</p></dd>
 
   <dt id="arg-at">at<a class="anchor" aria-label="anchor" href="#arg-at"></a></dt>
 <dd><p>Bare prediction-time column in <code>spine</code>, or one string.</p></dd>
@@ -74,7 +74,7 @@ optional lookback-window cutoffs independently for every spine row.</p>
 <dd><p>A named list of <code>pit_*()</code> feature specifications.</p></dd>
 
   <dt id="arg-by">by<a class="anchor" aria-label="anchor" href="#arg-by"></a></dt>
-<dd><p>Bare entity-key column in <code>spine</code>, or one string. Defaults to the source key name.</p></dd>
+<dd><p>Bare entity-key column(s) in <code>spine</code>, <code>c(...)</code> for composite keys, or string(s). Defaults to the source key name(s).</p></dd>
 
   <dt id="arg-safety-lag">safety_lag<a class="anchor" aria-label="anchor" href="#arg-safety-lag"></a></dt>
 <dd><p>A non-negative fixed duration subtracted before applying the known-time cutoff.</p></dd>

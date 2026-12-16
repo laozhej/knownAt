@@ -17,7 +17,8 @@ pit_view(data, key, event_time, known_time, row_id = NULL, name = NULL)
 
 - key:
 
-  Bare entity-key column name or one column-name string.
+  Bare entity-key column name, one string, or `c(...)` for a composite
+  key.
 
 - event_time:
 

@@ -28,7 +28,8 @@ pit_build(
 
   A
   [`pit_view()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_view.md)
-  object.
+  object or a named list of views. With multiple views, `features` is a
+  named list of feature lists and output columns are prefixed.
 
 - at:
 
@@ -40,8 +41,8 @@ pit_build(
 
 - by:
 
-  Bare entity-key column in `spine`, or one string. Defaults to the
-  source key name.
+  Bare entity-key column(s) in `spine`, `c(...)` for composite keys, or
+  string(s). Defaults to the source key name(s).
 
 - safety_lag:
 
