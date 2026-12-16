@@ -21,7 +21,7 @@ def _feature_sql(name: str, feat: PitFeature, at: str, lag: float) -> str:
     window = ""
     if feat.window_seconds is not None:
         window = (f" AND e.event_time > s.{_ident(at)} "
-                  f"- INTERVAL {feat.window_seconds} SECOND")
+                  f"- INTERVAL {int(feat.window_seconds)} SECOND")
     cond = f"CASE WHEN e.event_time IS NOT NULL{window} THEN "
     col = f"e.{_ident(feat.column)}" if feat.column else None
     if feat.op == "count":
@@ -72,7 +72,7 @@ LEFT JOIN (
 ) e
   ON {join}
  AND e.event_time <= s.{_ident(at)}
- AND e.known_time <= s.{_ident(at)} - INTERVAL {lag} SECOND
+ AND e.known_time <= s.{_ident(at)} - INTERVAL {int(lag)} SECOND
 GROUP BY ALL
 """
     if out_table:
