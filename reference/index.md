@@ -6,6 +6,8 @@
   : Declare an Event Table and Its Two Clocks
 - [`pit_build()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_build.md)
   : Build Point-in-Time Correct Features
+- [`pit_predict_one()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_predict_one.md)
+  : Online single-row prediction-time features
 
 ## Feature specifications
 

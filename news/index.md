@@ -2,11 +2,15 @@
 
 ## knownAt (development version)
 
+- R: online
+  [`pit_predict_one()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_predict_one.md),
+  matching Python.
 - R: revisions support in `pit_view(revisions = TRUE)`, matching Python.
 - Python: calendar windows, e.g. window=‘1 calendar month’. Python
   version 0.2.4.
-- Python: online single-row API `pit_predict_one()`. Python version
-  0.2.3.
+- Python: online single-row API
+  [`pit_predict_one()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_predict_one.md).
+  Python version 0.2.3.
 - Python: revisions support - `pit_view(..., revisions=True)` keeps only
   the latest known version per `row_id` at each prediction time. Python
   version 0.2.2.
