@@ -1,5 +1,9 @@
 # Changelog
 
+## knownAt (development version)
+
+- Real-data replication on UCI Online Retail (research/).
+
 ## knownAt 0.3.0
 
 - Python CLI + leakage scanner `knownat scan`. Python 0.3.0.
