@@ -1,6 +1,6 @@
 # Changelog
 
-## knownAt (development version)
+## knownAt 0.3.0
 
 - Python CLI + leakage scanner `knownat scan`. Python 0.3.0.
 - Python streaming ingestion `FactStream`. Python 0.2.9.

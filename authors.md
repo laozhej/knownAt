@@ -8,16 +8,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/umeshtharukaofficial/knownAt/blob/python-v0.3.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/umeshtharukaofficial/knownAt/blob/main/DESCRIPTION)
 
 Malaviarachchi U (2026). *knownAt: Point-in-Time Correct Feature
-Engineering*. R package version 0.2.1,
+Engineering*. R package version 0.3.0,
 <https://umeshtharukaofficial.github.io/knownAt/>.
 
     @Manual{,
       title = {knownAt: Point-in-Time Correct Feature Engineering},
       author = {Umesh Tharuka Malaviarachchi},
       year = {2026},
-      note = {R package version 0.2.1},
+      note = {R package version 0.3.0},
       url = {https://umeshtharukaofficial.github.io/knownAt/},
     }
