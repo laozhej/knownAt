@@ -1,5 +1,6 @@
 # knownAt (development version)
 
+* R calendar windows (closes #62).
 * Real-data replication on UCI Online Retail (research/).
 
 # knownAt 0.3.0
