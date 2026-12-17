@@ -2,6 +2,7 @@
 
 ## knownAt (development version)
 
+- Python: HTML audit report `audit_report_html()`. Python 0.2.6.
 - Python: `pit_median`, `pit_sd`, `pit_distinct`, `pit_recency` (closes
   [\#28](https://github.com/umeshtharukaofficial/knownAt/issues/28),
   [\#29](https://github.com/umeshtharukaofficial/knownAt/issues/29),
