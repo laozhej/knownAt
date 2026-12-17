@@ -2,6 +2,12 @@
 
 ## knownAt (development version)
 
+- Python edge/DST tests, py.typed, benchmark script (closes
+  [\#18](https://github.com/umeshtharukaofficial/knownAt/issues/18),
+  [\#32](https://github.com/umeshtharukaofficial/knownAt/issues/32),
+  [\#33](https://github.com/umeshtharukaofficial/knownAt/issues/33),
+  [\#35](https://github.com/umeshtharukaofficial/knownAt/issues/35)).
+  Python 0.2.7.
 - Edge-case and DST tests (closes
   [\#6](https://github.com/umeshtharukaofficial/knownAt/issues/6),
   [\#7](https://github.com/umeshtharukaofficial/knownAt/issues/7),
