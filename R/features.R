@@ -1,6 +1,10 @@
 new_pit_feature <- function(op, column = NULL, window = NULL, na_rm = TRUE,
                             tie_by = NULL) {
   assert_flag(na_rm, "na_rm")
+  calendar_months <- parse_calendar_months(window)
+  if (!is.null(calendar_months)) {
+    window <- NULL
+  }
   structure(
     list(
       op = op,
@@ -11,7 +15,8 @@ new_pit_feature <- function(op, column = NULL, window = NULL, na_rm = TRUE,
         allow_null = TRUE
       ),
       na_rm = na_rm,
-      tie_by = tie_by
+      tie_by = tie_by,
+      calendar_months = calendar_months
     ),
     class = "pit_feature"
   )
@@ -190,4 +195,30 @@ pit_distinct <- function(column, window = NULL, na_rm = TRUE) {
 #' @export
 pit_recency <- function(window = NULL) {
   new_pit_feature("recency", window = window)
+}
+
+parse_calendar_months <- function(window) {
+  if (!is.character(window) || length(window) != 1L) {
+    return(NULL)
+  }
+  match <- regmatches(
+    window,
+    regexec("^([0-9]+) calendar (month|months|year|years)$", window)
+  )[[1L]]
+  if (length(match) == 0L) {
+    return(NULL)
+  }
+  n <- as.integer(match[[2L]])
+  if (match[[3L]] %in% c("year", "years")) n <- n * 12L
+  n
+}
+
+subtract_calendar_months <- function(at_seconds, months) {
+  at <- as.POSIXct(at_seconds, origin = "1970-01-01", tz = "UTC")
+  lt <- as.POSIXlt(at, tz = "UTC")
+  total <- (lt$year * 12L + lt$mon) - months
+  lt$year <- total %/% 12L
+  lt$mon <- total %% 12L
+  lt$mday <- pmin(lt$mday, 28L)
+  as.numeric(as.POSIXct(lt, tz = "UTC"))
 }

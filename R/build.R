@@ -555,7 +555,11 @@ pit_build_one <- function(spine, view, at, features, by = NULL,
     for (j in seq_along(features)) {
       feature <- features[[j]]
       indices <- base_indices
-      if (!is.null(feature$window_seconds) && length(indices)) {
+      if (!is.null(feature$calendar_months) && length(indices)) {
+        lower <- subtract_calendar_months(at_seconds[[i]],
+                                          feature$calendar_months)
+        indices <- indices[event_seconds[indices] > lower]
+      } else if (!is.null(feature$window_seconds) && length(indices)) {
         lower <- at_seconds[[i]] - feature$window_seconds
         indices <- indices[event_seconds[indices] > lower]
       }
