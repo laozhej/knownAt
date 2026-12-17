@@ -2,6 +2,10 @@
 
 ## knownAt (development version)
 
+- Edge-case and DST tests (closes
+  [\#6](https://github.com/umeshtharukaofficial/knownAt/issues/6),
+  [\#7](https://github.com/umeshtharukaofficial/knownAt/issues/7),
+  [\#8](https://github.com/umeshtharukaofficial/knownAt/issues/8)).
 - Finance and healthcare vignettes; pit_audit examples (closes
   [\#3](https://github.com/umeshtharukaofficial/knownAt/issues/3),
   [\#4](https://github.com/umeshtharukaofficial/knownAt/issues/4),
