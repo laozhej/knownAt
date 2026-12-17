@@ -2,6 +2,7 @@
 
 ## knownAt (development version)
 
+- Python streaming ingestion `FactStream`. Python 0.2.9.
 - Python Polars backend. Python 0.2.8.
 - Plot method for `pit_audit` (closes
   [\#17](https://github.com/umeshtharukaofficial/knownAt/issues/17)).
