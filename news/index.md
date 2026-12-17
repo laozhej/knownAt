@@ -2,6 +2,8 @@
 
 ## knownAt (development version)
 
+- Python finance example (closes
+  [\#34](https://github.com/umeshtharukaofficial/knownAt/issues/34)).
 - Python edge/DST tests, py.typed, benchmark script (closes
   [\#18](https://github.com/umeshtharukaofficial/knownAt/issues/18),
   [\#32](https://github.com/umeshtharukaofficial/knownAt/issues/32),
