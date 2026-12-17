@@ -39,6 +39,8 @@
   : Inspect Validation and Eligibility Diagnostics
 - [`pit_explain()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_explain.md)
   : Explain a Point-in-Time Build Plan
+- [`plot(`*`<pit_audit>`*`)`](https://umeshtharukaofficial.github.io/knownAt/reference/plot.pit_audit.md)
+  : Plot method for pit_audit results
 
 ## Data
 

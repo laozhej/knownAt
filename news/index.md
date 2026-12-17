@@ -2,6 +2,8 @@
 
 ## knownAt (development version)
 
+- Plot method for `pit_audit` (closes
+  [\#17](https://github.com/umeshtharukaofficial/knownAt/issues/17)).
 - Python finance example (closes
   [\#34](https://github.com/umeshtharukaofficial/knownAt/issues/34)).
 - Python edge/DST tests, py.typed, benchmark script (closes
