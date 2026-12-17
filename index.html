@@ -12,6 +12,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Point-in-Time Correct Feature Engineering">
 <meta name="description" content="Builds historical machine-learning features using only facts that had occurred and were available at each prediction time. Provides fixed look-back aggregations, deterministic latest-value selection, input validation, and diagnostics for late-arriving and future-dated records.">
 <meta property="og:description" content="Builds historical machine-learning features using only facts that had occurred and were available at each prediction time. Provides fixed look-back aggregations, deterministic latest-value selection, input validation, and diagnostics for late-arriving and future-dated records.">
+<meta property="og:image" content="https://umeshtharukaofficial.github.io/knownAt/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -53,8 +54,10 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="knownat">knownAt<a class="anchor" aria-label="anchor" href="#knownat"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="knownat-">knownAt <a class="anchor" aria-label="anchor" href="#knownat-"></a>
+</h1>
+</div>
 <p><a href="https://doi.org/10.5281/zenodo.24012991" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24012991.svg" alt="DOI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a> <a href="https://www.r-project.org/" class="external-link"><img src="https://img.shields.io/badge/R-%3E%3D%204.1-276DC3.svg" alt="R &gt;= 4.1"></a> <a href="https://github.com/umeshtharukaofficial/knownAt/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/umeshtharukaofficial/knownAt/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://umeshtharukaofficial.github.io/knownAt/"><img src="https://github.com/umeshtharukaofficial/knownAt/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://pypi.org/project/knownat/" class="external-link"><img src="https://img.shields.io/pypi/v/knownat.svg" alt="PyPI"></a> <a href="https://github.com/umeshtharukaofficial/knownAt/actions/workflows/python-ci.yml" class="external-link"><img src="https://github.com/umeshtharukaofficial/knownAt/actions/workflows/python-ci.yml/badge.svg" alt="Python"></a></p>
 <p><strong>Your offline metrics are lying to you if your features use facts that had not arrived yet.</strong></p>
 <p><code>knownAt</code> builds leakage-resistant historical features for machine-learning training data. It keeps two clocks separate:</p>

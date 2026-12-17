@@ -2,6 +2,8 @@
 
 ## knownAt (development version)
 
+- Hex logo (closes
+  [\#10](https://github.com/umeshtharukaofficial/knownAt/issues/10)).
 - Python: HTML audit report `audit_report_html()`. Python 0.2.6.
 - Python: `pit_median`, `pit_sd`, `pit_distinct`, `pit_recency` (closes
   [\#28](https://github.com/umeshtharukaofficial/knownAt/issues/28),
