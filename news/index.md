@@ -2,6 +2,10 @@
 
 ## knownAt (development version)
 
+- Finance and healthcare vignettes; pit_audit examples (closes
+  [\#3](https://github.com/umeshtharukaofficial/knownAt/issues/3),
+  [\#4](https://github.com/umeshtharukaofficial/knownAt/issues/4),
+  [\#5](https://github.com/umeshtharukaofficial/knownAt/issues/5)).
 - Hex logo (closes
   [\#10](https://github.com/umeshtharukaofficial/knownAt/issues/10)).
 - Python: HTML audit report `audit_report_html()`. Python 0.2.6.

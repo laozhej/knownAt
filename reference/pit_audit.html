@@ -23,7 +23,9 @@ pipeline is leakage-free."><meta property="og:image" content="https://umeshtharu
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/semantics.html">Version 0.1 Semantics and Limits</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/finance.html">Finance: late-arriving transactions</a></li>
+    <li><a class="dropdown-item" href="../articles/healthcare.html">Healthcare: backfilled lab results</a></li>
+    <li><a class="dropdown-item" href="../articles/semantics.html">Version 0.1 Semantics and Limits</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -74,7 +76,8 @@ pipeline is leakage-free.</p>
 <span class="r-in"><span>  event_at <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2026-01-01"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  known_at <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2026-01-02"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">pit_audit</span><span class="op">(</span><span class="fu"><a href="pit_view.html">pit_view</a></span><span class="op">(</span><span class="va">events</span>, <span class="va">id</span>, <span class="va">event_at</span>, <span class="va">known_at</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">view</span> <span class="op">&lt;-</span> <span class="fu"><a href="pit_view.html">pit_view</a></span><span class="op">(</span><span class="va">events</span>, <span class="va">id</span>, <span class="va">event_at</span>, <span class="va">known_at</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pit_audit</span><span class="op">(</span><span class="va">view</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;pit_audit&gt; validation and eligibility diagnostics</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  check                          status violations</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  valid_keys_and_clocks          pass   0         </span>
@@ -86,6 +89,43 @@ pipeline is leakage-free.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Exact duplicate rows remain separate facts in version 0.1.  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  No row_id was declared; pit_last() may need tie_by.         </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Pre-known future events are excluded until their event time.</span>
+<span class="r-in"><span><span class="va">spine</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"A"</span>, at <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2026-01-10"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="pit_build.html">pit_build</a></span><span class="op">(</span><span class="va">spine</span>, <span class="va">view</span>, at <span class="op">=</span> <span class="va">at</span>,</span></span>
+<span class="r-in"><span>                    features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="pit_features.html">pit_count</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pit_audit</span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;pit_audit&gt; validation and eligibility diagnostics</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  check                          status violations</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  event_time_cutoff              pass   0         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  known_time_cutoff              pass   0         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  spine_row_preservation         pass   0         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  invalid_source_rows            pass   0         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  invalid_spine_rows             pass   0         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  possible_duplicate_source_rows pass   0         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  preknown_source_rows           pass   0         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  unmatched_spine_keys           pass   0         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  detail                                                                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Every used row satisfied event_time &lt;= prediction time.                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Every used row satisfied known_time &lt;= prediction time - safety lag.         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Input spine rows: 1; output rows: 1.                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Rows with missing/non-finite keys or clocks are invalid.                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Invalid spine rows are retained only when strict = FALSE.                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Exact duplicate physical rows are not silently deduplicated.                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Rows known before their event time remain protected by the event-time cutoff.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Spine rows with no matching source key receive empty feature values.         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Build counts:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  metric                      value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  source_rows                 1    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  valid_source_rows           1    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  spine_rows                  1    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  output_rows                 1    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  candidate_pairs             1    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  excluded_not_known_pairs    0    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  excluded_future_event_pairs 0    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Feature coverage:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  feature eligible_source_pairs empty_spine_rows</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  n       1                     0               </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

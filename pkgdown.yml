@@ -2,9 +2,11 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  finance: finance.html
+  healthcare: healthcare.html
   knownAt: knownAt.html
   semantics: semantics.html
-last_built: 2026-12-17T02:14Z
+last_built: 2026-12-17T02:46Z
 urls:
   reference: https://umeshtharukaofficial.github.io/knownAt/reference
   article: https://umeshtharukaofficial.github.io/knownAt/articles
