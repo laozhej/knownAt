@@ -2,6 +2,12 @@
 
 ## knownAt (development version)
 
+- Python: `pit_median`, `pit_sd`, `pit_distinct`, `pit_recency` (closes
+  [\#28](https://github.com/umeshtharukaofficial/knownAt/issues/28),
+  [\#29](https://github.com/umeshtharukaofficial/knownAt/issues/29),
+  [\#30](https://github.com/umeshtharukaofficial/knownAt/issues/30),
+  [\#31](https://github.com/umeshtharukaofficial/knownAt/issues/31)).
+  Python version 0.2.5.
 - New feature specs
   [`pit_median()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_median.md),
   [`pit_sd()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_sd.md),
