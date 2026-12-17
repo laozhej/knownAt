@@ -256,6 +256,14 @@ audit diagnostics.
   [`pit_first()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_features.md)
   [`pit_last()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_features.md)
   : Define Historical Feature Specifications
+- [`pit_median()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_median.md)
+  : Historical feature specification
+- [`pit_sd()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_sd.md)
+  : Historical feature specification
+- [`pit_distinct()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_distinct.md)
+  : Historical feature specification
+- [`pit_recency()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_recency.md)
+  : Historical feature specification
 
 ## tidymodels
 

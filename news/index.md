@@ -2,6 +2,16 @@
 
 ## knownAt (development version)
 
+- New feature specs
+  [`pit_median()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_median.md),
+  [`pit_sd()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_sd.md),
+  [`pit_distinct()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_distinct.md),
+  [`pit_recency()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_recency.md)
+  (closes
+  [\#11](https://github.com/umeshtharukaofficial/knownAt/issues/11),
+  [\#12](https://github.com/umeshtharukaofficial/knownAt/issues/12),
+  [\#14](https://github.com/umeshtharukaofficial/knownAt/issues/14),
+  [\#15](https://github.com/umeshtharukaofficial/knownAt/issues/15)).
 - Example dataset `late_arriving` (closes
   [\#16](https://github.com/umeshtharukaofficial/knownAt/issues/16)).
 - R: online
