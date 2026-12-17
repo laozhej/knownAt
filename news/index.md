@@ -65,6 +65,8 @@
 - Python: composite entity keys (`key=[...]`) and multiple views in one
   [`pit_build()`](https://umeshtharukaofficial.github.io/knownAt/reference/pit_build.md)
   call, with per-view audit. Python version 0.2.0.
+- Python: test fixed-duration windows during the repeated daylight
+  saving hour.
 
 ## knownAt 0.2.0
 
