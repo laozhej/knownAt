@@ -1,4 +1,4 @@
-"""Command line interface: knownat audit / scan."""
+"""Command line interface: knownat scan / build / audit / doctor."""
 
 from __future__ import annotations
 
@@ -7,6 +7,11 @@ import json
 import sys
 
 import pandas as pd
+
+from .core import pit_build, pit_count, pit_max, pit_mean, pit_min, pit_sum, pit_view
+from .quality import data_quality
+
+FEATURES = {"sum": pit_sum, "mean": pit_mean, "min": pit_min, "max": pit_max}
 
 
 def scan_leakage(events: pd.DataFrame, event_time: str, known_time: str,
@@ -23,19 +28,93 @@ def scan_leakage(events: pd.DataFrame, event_time: str, known_time: str,
             "leaked_share": leaked / len(events) if len(events) else 0.0}
 
 
+def _parse_feature(spec: str):
+    """name=op:column[:window_days], or name=count[:window_days]."""
+    name, _, rest = spec.partition("=")
+    parts = rest.split(":")
+    op = parts[0]
+    window = None
+    if op == "count":
+        if len(parts) > 1:
+            window = float(parts[1]) * 86400
+        return name, pit_count(window=window)
+    if op not in FEATURES or len(parts) < 2:
+        raise ValueError(f"bad feature spec: {spec}")
+    if len(parts) > 2:
+        window = float(parts[2]) * 86400
+    return name, FEATURES[op](parts[1], window=window)
+
+
+def build_features(events: pd.DataFrame, spine: pd.DataFrame, key: str,
+                   event_time: str, known_time: str, at: str,
+                   feature_specs: list) -> pd.DataFrame:
+    view = pit_view(events, key=key, event_time=event_time, known_time=known_time)
+    features = dict(_parse_feature(s) for s in feature_specs)
+    return pit_build(spine, view, at=at, features=features)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="knownat")
     sub = parser.add_subparsers(dest="command", required=True)
+
     scan = sub.add_parser("scan", help="Scan a CSV for temporal leakage")
     scan.add_argument("csv")
     scan.add_argument("--event-time", required=True)
     scan.add_argument("--known-time", required=True)
     scan.add_argument("--at", required=True)
+    scan.add_argument("--fail-over", type=float, default=None,
+                      help="exit 1 if leaked_share is above this")
+
+    build = sub.add_parser("build", help="Build dual-clock features from CSVs")
+    build.add_argument("events")
+    build.add_argument("spine")
+    build.add_argument("--key", required=True)
+    build.add_argument("--event-time", required=True)
+    build.add_argument("--known-time", required=True)
+    build.add_argument("--at", required=True, help="spine column with prediction times")
+    build.add_argument("--feature", action="append", required=True,
+                       help="name=op:column[:window_days], repeatable")
+    build.add_argument("--out", default=None, help="output CSV (default stdout)")
+
+    audit = sub.add_parser("audit", help="Audit counts for a CSV")
+    audit.add_argument("csv")
+    audit.add_argument("--event-time", required=True)
+    audit.add_argument("--known-time", required=True)
+    audit.add_argument("--at", required=True)
+
+    doctor = sub.add_parser("doctor", help="Data quality checks for a CSV")
+    doctor.add_argument("csv")
+    doctor.add_argument("--event-time", required=True)
+    doctor.add_argument("--known-time", required=True)
+
     args = parser.parse_args(argv)
-    if args.command == "scan":
-        result = scan_leakage(pd.read_csv(args.csv), args.event_time,
-                              args.known_time, args.at)
-        print(json.dumps(result, indent=2))
+    try:
+        if args.command == "scan":
+            result = scan_leakage(pd.read_csv(args.csv), args.event_time,
+                                  args.known_time, args.at)
+            print(json.dumps(result, indent=2))
+            if args.fail_over is not None and result["leaked_share"] > args.fail_over:
+                return 1
+        elif args.command == "build":
+            result = build_features(pd.read_csv(args.events), pd.read_csv(args.spine),
+                                    args.key, args.event_time, args.known_time,
+                                    args.at, args.feature)
+            if args.out:
+                result.to_csv(args.out, index=False)
+            else:
+                result.to_csv(sys.stdout, index=False)
+        elif args.command == "audit":
+            result = scan_leakage(pd.read_csv(args.csv), args.event_time,
+                                  args.known_time, args.at)
+            for k, v in result.items():
+                print(f"{k}: {v}")
+        elif args.command == "doctor":
+            result = data_quality(pd.read_csv(args.csv), args.event_time,
+                                  args.known_time)
+            print(json.dumps(result, indent=2, default=str))
+    except (ValueError, KeyError, FileNotFoundError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
     return 0
 
 
