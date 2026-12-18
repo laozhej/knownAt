@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Test distinct counts with missing values (closes #79).
+
 * Python terminal tool: `knownat build`, `knownat audit`, `knownat doctor`,
   `knownat dashboard` (single-file HTML), `scan --fail-over` exit codes.
   Python 0.3.2.
