@@ -418,3 +418,18 @@ def test_dashboard_html():
     assert "66.7%" in page
     assert "Reporting delay" in page
     assert "leaked_rows" in page
+
+
+def test_recency_without_eligible_events():
+    from knownat import pit_recency
+
+    events = pd.DataFrame({
+        "id": pd.Series([1], dtype="int64"),
+        "event": pd.to_datetime(["2026-02-01"]),
+        "known": pd.to_datetime(["2026-01-01"]),
+    })
+    spine = pd.DataFrame({"id": [1], "at": pd.to_datetime(["2026-01-10"])})
+    for source in (events.iloc[:0].copy(), events):
+        view = pit_view(source, key="id", event_time="event", known_time="known")
+        result = pit_build(spine, view, at="at", features={"days": pit_recency()})
+        assert np.isnan(result["days"].iloc[0])

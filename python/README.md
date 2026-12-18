@@ -125,3 +125,24 @@ print(result["lab"].tolist())  # [10, 20]
 
 The January 3 result is unavailable on January 10, so only the earlier
 measurement is used for that prediction.
+## DuckDB
+
+Install the optional backend with `pip install 'knownat[duckdb]'`.
+This example keeps events and prediction rows in DuckDB:
+
+    import duckdb
+    from knownat import pit_sum
+    from knownat.duckdb_backend import pit_build_duckdb
+
+    with duckdb.connect() as con:
+        con.execute("CREATE TABLE events AS SELECT * FROM (VALUES "
+                    "(1, DATE '2026-01-01', DATE '2026-01-02', 10), "
+                    "(1, DATE '2026-01-03', DATE '2026-01-12', 20)"
+                    ") AS t(id, event_time, known_time, amount)")
+        con.execute("CREATE TABLE spine AS SELECT 1 AS id, DATE '2026-01-10' AS at")
+        result = pit_build_duckdb(con, "spine", "events", key="id",
+                                  event_time="event_time", known_time="known_time",
+                                  at="at", features={"total": pit_sum("amount")})
+        print(result["total"].iloc[0])  # 10
+
+The second event is excluded because it was not known on January 10.
