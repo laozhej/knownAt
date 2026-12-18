@@ -45,6 +45,16 @@ future.
 | What leaks | Facts that happened before `t` but only became available after `t` | Nothing on either clock: late-arriving facts are excluded until they are known |
 | When they disagree | A fact with `event_time <= t` but `known_time > t - safety_lag` is included | The same fact is excluded from the row at `t` and becomes eligible only for later prediction times |
 
+### Comparing with Featuretools
+
+| | knownAt | Featuretools `cutoff_time` |
+| --- | --- | --- |
+| Time filtering | Requires both event time and known time to meet the prediction cutoff, with optional safety lag. | Filters by the configured time index at the cutoff; `include_cutoff_time` controls whether the boundary is included. |
+| Late arrivals | Explicitly excludes rows not yet known at prediction time. | Configure time indexes and availability rules to reflect when data is available; a cutoff alone on event time does not enforce a separate known-time condition. |
+| Use when | Historical event and arrival timestamps both matter. | Building features across related tables with Featuretools and its time index semantics. |
+
+See [Featuretools time handling](https://featuretools.alteryx.com/en/stable/getting_started/handling_time.html).
+
 ## Install
 
 From GitHub:
@@ -116,6 +126,37 @@ pit_explain(training)
 
 The `1000` transaction is excluded from the first label row because it was not
 known until January 5. It becomes eligible for the second label row.
+
+### Allow for processing delay
+
+A safety lag moves the known-time cutoff back from the prediction time.
+Using the tables above, a two-day lag excludes the January 4 transaction
+from the first prediction even though it was loaded that morning:
+
+```r
+lagged <- pit_build(labels, tx, at = prediction_time, safety_lag = "2 days",
+                    features = list(spend = pit_sum(amount)))
+lagged$spend
+# [1] 10 40  0
+```
+
+This leaves time for records to reach the modelling system.
+To get the smallest and largest eligible amounts per customer, use
+`pit_min()` and `pit_max()` with the tables above:
+
+```r
+ranges <- pit_build(labels, tx, at = prediction_time, features = list(
+  smallest = pit_min(amount),
+  largest = pit_max(amount)
+))
+ranges[c("smallest", "largest")]
+#   smallest largest
+# 1       10      30
+# 2       10    1000
+# 3        7       7
+```
+
+The minimum shows the lowest observed amount; the maximum highlights peaks.
 
 ## What is in 0.3.0
 
