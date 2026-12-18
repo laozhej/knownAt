@@ -1,6 +1,8 @@
 # knownAt (development version)
 
 * Test distinct counts with missing values (closes #79).
+* Test Python recency with empty and future-only events (closes #78).
+* Add runnable minimum and maximum quick-start examples (closes #76).
 
 * Python terminal tool: `knownat build`, `knownat audit`, `knownat doctor`,
   `knownat dashboard` (single-file HTML), `scan --fail-over` exit codes.
