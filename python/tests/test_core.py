@@ -406,3 +406,15 @@ def test_cli_build_audit_doctor(tmp_path):
                  "--fail-over", "0.1"]) == 1
     assert main(["scan", str(tmp_path / "missing.csv"), "--event-time", "x",
                  "--known-time", "y", "--at", "2026-01-10"]) == 2
+
+
+def test_dashboard_html():
+    from knownat.report import dashboard_html
+    events = pd.DataFrame({
+        "event_time": ["2026-01-01", "2026-01-05", "2026-01-06"],
+        "known_time": ["2026-01-02", "2026-01-12", "2026-01-20"],
+    })
+    page = dashboard_html(events, "event_time", "known_time", "2026-01-10")
+    assert "66.7%" in page
+    assert "Reporting delay" in page
+    assert "leaked_rows" in page
