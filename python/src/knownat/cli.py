@@ -10,6 +10,7 @@ import pandas as pd
 
 from .core import pit_build, pit_count, pit_max, pit_mean, pit_min, pit_sum, pit_view
 from .quality import data_quality
+from .report import dashboard_html
 
 FEATURES = {"sum": pit_sum, "mean": pit_mean, "min": pit_min, "max": pit_max}
 
@@ -87,6 +88,13 @@ def main(argv=None) -> int:
     doctor.add_argument("--event-time", required=True)
     doctor.add_argument("--known-time", required=True)
 
+    dash = sub.add_parser("dashboard", help="Write a single-file HTML dashboard")
+    dash.add_argument("csv")
+    dash.add_argument("--event-time", required=True)
+    dash.add_argument("--known-time", required=True)
+    dash.add_argument("--at", required=True)
+    dash.add_argument("--out", default="knownat-dashboard.html")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "scan":
@@ -112,6 +120,12 @@ def main(argv=None) -> int:
             result = data_quality(pd.read_csv(args.csv), args.event_time,
                                   args.known_time)
             print(json.dumps(result, indent=2, default=str))
+        elif args.command == "dashboard":
+            page = dashboard_html(pd.read_csv(args.csv), args.event_time,
+                                  args.known_time, args.at)
+            with open(args.out, "w", encoding="utf-8") as f:
+                f.write(page)
+            print(args.out)
     except (ValueError, KeyError, FileNotFoundError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
