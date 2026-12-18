@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Document the fields returned by pit_explain (closes #83).
+
 * Python terminal tool: `knownat build`, `knownat audit`, `knownat doctor`,
   `knownat dashboard` (single-file HTML), `scan --fail-over` exit codes.
   Python 0.3.2.
