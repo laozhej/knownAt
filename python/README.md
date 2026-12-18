@@ -98,3 +98,30 @@ out = pit_build(spine, view, at="at",
                 features={"total": pit_sum("amount"), "n": pit_count()})
 # total is 10.0, not 60.0: the late-arriving 50 was not known on Jan 10.
 ```
+
+## Backfilled lab results
+
+A lab measurement can occur before a prediction but arrive afterward.
+Use its collection time as event time and its arrival time as known time:
+
+```python
+import pandas as pd
+from knownat import pit_build, pit_last, pit_view
+
+labs = pd.DataFrame({
+    "patient": [1, 1],
+    "collected": pd.to_datetime(["2026-01-01", "2026-01-03"]),
+    "arrived": pd.to_datetime(["2026-01-02", "2026-01-12"]),
+    "value": [10, 20],
+})
+predictions = pd.DataFrame({
+    "patient": [1, 1],
+    "at": pd.to_datetime(["2026-01-10", "2026-01-13"]),
+})
+view = pit_view(labs, key="patient", event_time="collected", known_time="arrived")
+result = pit_build(predictions, view, at="at", features={"lab": pit_last("value")})
+print(result["lab"].tolist())  # [10, 20]
+```
+
+The January 3 result is unavailable on January 10, so only the earlier
+measurement is used for that prediction.
