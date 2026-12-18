@@ -377,3 +377,32 @@ def test_data_quality():
     result = data_quality(events, "event_time", "known_time")
     assert result["known_before_event"] == 1
     assert result["rows"] == 2
+
+
+def test_cli_build_audit_doctor(tmp_path):
+    from knownat.cli import main
+    events = tmp_path / "events.csv"
+    events.write_text(
+        "id,event_time,known_time,amount\n"
+        "1,2026-01-01,2026-01-02,10\n"
+        "1,2026-01-05,2026-01-12,20\n")
+    spine = tmp_path / "spine.csv"
+    spine.write_text("id,at\n1,2026-01-10\n")
+    out = tmp_path / "out.csv"
+    code = main(["build", str(events), str(spine), "--key", "id",
+                 "--event-time", "event_time", "--known-time", "known_time",
+                 "--at", "at", "--feature", "total=sum:amount",
+                 "--feature", "n=count", "--out", str(out)])
+    assert code == 0
+    result = pd.read_csv(out)
+    assert result["total"].iloc[0] == 10
+    assert result["n"].iloc[0] == 1
+    assert main(["audit", str(events), "--event-time", "event_time",
+                 "--known-time", "known_time", "--at", "2026-01-10"]) == 0
+    assert main(["doctor", str(events), "--event-time", "event_time",
+                 "--known-time", "known_time"]) == 0
+    assert main(["scan", str(events), "--event-time", "event_time",
+                 "--known-time", "known_time", "--at", "2026-01-10",
+                 "--fail-over", "0.1"]) == 1
+    assert main(["scan", str(tmp_path / "missing.csv"), "--event-time", "x",
+                 "--known-time", "y", "--at", "2026-01-10"]) == 2
