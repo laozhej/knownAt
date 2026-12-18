@@ -657,8 +657,31 @@ print.pit_result <- function(x, ...) {
 
 #' Explain the build contract
 #'
-#' @param x A result returned by [pit_build()] or a `pit_plan`.
-#' @return The `pit_plan`, invisibly.
+#' @param x A result returned by \code{pit_build()} or a \code{pit_plan}.
+#' @return The \code{pit_plan}, invisibly. A single-view plan is a list with:
+#' \describe{
+#'   \item{version}{Character scalar identifying the plan format.}
+#'   \item{view}{Character scalar naming the source view.}
+#'   \item{source_rows}{Integer count of source rows.}
+#'   \item{source_key}{Character vector of source key columns.}
+#'   \item{spine_key}{Character vector of matching spine key columns.}
+#'   \item{event_time}{Character source event-time column name.}
+#'   \item{known_time}{Character source availability-time column name.}
+#'   \item{prediction_time}{Character spine prediction-time column name.}
+#'   \item{safety_lag_seconds}{Numeric lag in seconds.}
+#'   \item{interval}{Character description of the window boundaries.}
+#'   \item{features}{Data frame of feature, operation, column and window
+#'     definitions in build order.}
+#' }
+#' For multiple views, the plan instead contains \code{views}, a named list of
+#' single-view plans, plus \code{prediction_time} and \code{safety_lag_seconds}.
+#' @examples
+#' events <- data.frame(id = 1L, event = as.Date("2026-01-01"),
+#'                      known = as.Date("2026-01-02"))
+#' view <- pit_view(events, key = id, event_time = event, known_time = known)
+#' result <- pit_build(data.frame(id = 1L, at = as.Date("2026-01-03")),
+#'                     view, at = at, features = list(n = pit_count()))
+#' pit_explain(result)$features
 #' @export
 pit_explain <- function(x) {
   plan <- if (inherits(x, "pit_plan")) x else attr(x, "knownat_plan", exact = TRUE)
