@@ -60,10 +60,10 @@ Python users get the same semantics for pandas:
 pip install knownat
 ```
 
-knownAt 0.2.0 requires R 4.1 or newer and has no required runtime package
+knownAt 0.3.0 requires R 4.1 or newer and has no required runtime package
 dependencies. Optional integrations (data.table, tidymodels recipes) are in
-Suggests and activate only when installed. A CRAN submission of 0.2.0 is in
-review.
+Suggests and activate only when installed. A CRAN submission (0.2.1) is in
+manual review.
 
 ## Quick start
 
@@ -117,7 +117,7 @@ pit_explain(training)
 The `1000` transaction is excluded from the first label row because it was not
 known until January 5. It becomes eligible for the second label row.
 
-## What is in 0.2.0
+## What is in 0.3.0
 
 - **Feature specs**: `pit_sum`, `pit_mean`, `pit_count`, `pit_min`, `pit_max`,
   `pit_first` and `pit_last` over fixed-duration windows (seconds to weeks),
@@ -132,20 +132,26 @@ known until January 5. It becomes eligible for the second label row.
 - **Performance**: vectorised key canonicalisation; on simulated data with
   1,000,000 events and 10,000 spine rows, `pit_build()` runs in about 5
   seconds (benchmark script in `inst/benchmarks/benchmark-build.R`).
-- **Python**: `pip install knownat` mirrors the R semantics for pandas.
+- **More features**: `pit_median`, `pit_sd`, `pit_distinct` and
+  `pit_recency`, plus an example dataset (`late_arriving`) and
+  `plot()` for audit results.
+- **Revisions and online**: corrected facts supersede earlier versions, and
+  `pit_predict_one()` builds features for a single prediction row.
+- **Python**: `pip install knownat` mirrors the R semantics for pandas, with
+  DuckDB and Polars backends, streaming, an HTML audit report, data quality
+  checks and a `knownat scan` leakage scanner CLI.
 
-Scope: one event view, one entity key, in-memory `data.frame`-compatible
-inputs, immutable fact rows. A `data.table` is accepted without being
-modified by reference; the result is returned as a data-frame subclass.
+Scope: in-memory `data.frame`-compatible inputs, compound entity keys and
+multiple views. A `data.table` is accepted without being modified by
+reference; the result is returned as a data-frame subclass.
 
 The plan and audit describe the complete build result. Subsetting a
 `pit_result` therefore returns an ordinary data frame and removes those
 diagnostic attributes; rebuild after downstream transformations when new
 diagnostics are required.
 
-Corrections/revisions, multiple views, compound entity keys, calendar-month
-windows, SQL compilation, DuckDB, and online serving are planned extensions,
-not implied by the 0.2 API.
+R calendar-month windows and an R HTML audit report are open good first
+issues. SQL compilation beyond DuckDB is a planned extension.
 
 ## The research behind it
 
@@ -187,9 +193,8 @@ devtools::check()
 ```
 
 CI runs R-CMD-check on macOS, Windows and Ubuntu (R devel, release and
-oldrel-1), pkgdown, and Python 3.10-3.13. `R CMD check --as-cran` on 0.2.0:
-0 errors, 0 warnings, 2 NOTEs (new submission; HTML tidy unavailable on the
-runner).
+oldrel-1), pkgdown, and Python 3.10-3.13. `R CMD check --as-cran` on the CRAN submission (0.2.1): 0 errors,
+0 warnings, 1 NOTE (new submission).
 
 ## Contributing
 
