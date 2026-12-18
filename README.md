@@ -117,6 +117,21 @@ pit_explain(training)
 The `1000` transaction is excluded from the first label row because it was not
 known until January 5. It becomes eligible for the second label row.
 
+### Allow for processing delay
+
+A safety lag moves the known-time cutoff back from the prediction time.
+Using the tables above, a two-day lag excludes the January 4 transaction
+from the first prediction even though it was loaded that morning:
+
+```r
+lagged <- pit_build(labels, tx, at = prediction_time, safety_lag = "2 days",
+                    features = list(spend = pit_sum(amount)))
+lagged$spend
+# [1] 10 40  0
+```
+
+This leaves time for records to reach the modelling system.
+
 ## What is in 0.3.0
 
 - **Feature specs**: `pit_sum`, `pit_mean`, `pit_count`, `pit_min`, `pit_max`,
