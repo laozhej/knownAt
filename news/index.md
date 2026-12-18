@@ -2,6 +2,9 @@
 
 ## knownAt (development version)
 
+- Python terminal tool: `knownat build`, `knownat audit`,
+  `knownat doctor`, `knownat dashboard` (single-file HTML),
+  `scan --fail-over` exit codes. Python 0.3.2.
 - Python data quality checks (closes
   [\#67](https://github.com/umeshtharukaofficial/knownAt/issues/67)).
   Python 0.3.1.
