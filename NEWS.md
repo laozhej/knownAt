@@ -1,5 +1,8 @@
 # knownAt (development version)
 
+* Python terminal tool: `knownat build`, `knownat audit`, `knownat doctor`,
+  `knownat dashboard` (single-file HTML), `scan --fail-over` exit codes.
+  Python 0.3.2.
 * Python data quality checks (closes #67). Python 0.3.1.
 * Real-data replication on UCI Online Retail (research/).
 
