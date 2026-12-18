@@ -1,5 +1,6 @@
 # knownAt (development version)
 
+* Add a runnable DuckDB example (closes #84).
 * Document the fields returned by pit_explain (closes #83).
 * Show how safety lag changes quick-start eligibility (closes #82).
 * Compare knownAt and Featuretools cutoff time handling (closes #80).
