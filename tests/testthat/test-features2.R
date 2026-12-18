@@ -14,3 +14,19 @@ test_that("median sd distinct recency", {
   expect_equal(out$d, 2L)
   expect_equal(out$r, 7)
 })
+
+
+test_that("distinct counts handle missing values according to na_rm", {
+  events <- data.frame(
+    id = 1L, value = c("a", NA, "a", NA, "b"),
+    event = as.Date("2026-01-01") + 0:4,
+    known = as.Date("2026-01-01") + 0:4
+  )
+  spine <- data.frame(id = 1L, at = as.Date("2026-01-10"))
+  view <- pit_view(events, key = id, event_time = event, known_time = known)
+  out <- pit_build(spine, view, at = at, features = list(
+    remove = pit_distinct(value), keep = pit_distinct(value, na_rm = FALSE)
+  ))
+  expect_equal(out$remove, 2L)
+  expect_equal(out$keep, 3L)
+})
