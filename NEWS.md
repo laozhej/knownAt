@@ -1,5 +1,6 @@
 # knownAt (development version)
 
+* Document the Python development test setup (closes #85).
 * Add a runnable DuckDB example (closes #84).
 * Document the fields returned by pit_explain (closes #83).
 * Show how safety lag changes quick-start eligibility (closes #82).
