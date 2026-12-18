@@ -1,5 +1,6 @@
 # knownAt (development version)
 
+* Add a Python example for backfilled lab results (closes #64).
 * Document the Python development test setup (closes #85).
 * Add a runnable DuckDB example (closes #84).
 * Document the fields returned by pit_explain (closes #83).
