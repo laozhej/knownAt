@@ -1,5 +1,6 @@
 # knownAt (development version)
 
+* Show how safety lag changes quick-start eligibility (closes #82).
 * Compare knownAt and Featuretools cutoff time handling (closes #80).
 * Test distinct counts with missing values (closes #79).
 * Test Python recency with empty and future-only events (closes #78).
