@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Compare knownAt and Featuretools cutoff time handling (closes #80).
+
 * Python terminal tool: `knownat build`, `knownat audit`, `knownat doctor`,
   `knownat dashboard` (single-file HTML), `scan --fail-over` exit codes.
   Python 0.3.2.
