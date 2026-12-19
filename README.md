@@ -8,6 +8,8 @@
 [![PyPI](https://img.shields.io/pypi/v/knownat.svg)](https://pypi.org/project/knownat/)
 [![Python](https://github.com/umeshtharukaofficial/knownAt/actions/workflows/python-ci.yml/badge.svg)](https://github.com/umeshtharukaofficial/knownAt/actions/workflows/python-ci.yml)
 
+[Changelog](NEWS.md)
+
 **Your offline metrics are lying to you if your features use facts that had
 not arrived yet.**
 

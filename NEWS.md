@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Link the changelog from the README (closes #103).
+
 * Add a Python example for backfilled lab results (closes #64).
 * Document the Python development test setup (closes #85).
 * Add a runnable DuckDB example (closes #84).
