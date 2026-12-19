@@ -55,6 +55,13 @@ future.
 
 See [Featuretools time handling](https://featuretools.alteryx.com/en/stable/getting_started/handling_time.html).
 
+## FAQ
+
+**How do event time and known time differ?** Event time is when something
+happened; known time is when the system received it. A Monday transaction
+loaded Thursday cannot contribute to a Tuesday prediction. knownAt checks
+both clocks to exclude that late record.
+
 ## Install
 
 From GitHub:

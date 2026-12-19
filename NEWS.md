@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Add a FAQ explaining event and known time (closes #101).
+
 * Add a Python example for backfilled lab results (closes #64).
 * Document the Python development test setup (closes #85).
 * Add a runnable DuckDB example (closes #84).
