@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Test CLI window boundaries (closes #99).
+
 * Add a Python example for backfilled lab results (closes #64).
 * Document the Python development test setup (closes #85).
 * Add a runnable DuckDB example (closes #84).
