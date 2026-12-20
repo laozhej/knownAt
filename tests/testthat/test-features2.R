@@ -30,3 +30,20 @@ test_that("distinct counts handle missing values according to na_rm", {
   expect_equal(out$remove, 2L)
   expect_equal(out$keep, 3L)
 })
+
+test_that("recency is missing when no valid event is eligible", {
+  events <- data.frame(
+    id = c(1L, 1L),
+    event = as.Date(c(NA, "2026-02-01")),
+    known = as.Date(c("2026-01-01", "2026-01-01"))
+  )
+  spine <- data.frame(id = 1L, at = as.Date("2026-01-10"))
+  for (source in list(events[0, ], events)) {
+    view <- pit_view(source, key = id, event_time = event, known_time = known)
+    out <- pit_build(spine, view, at = at, features = list(r = pit_recency()),
+                     strict = FALSE)
+    expect_true(is.na(out$r))
+  }
+  view <- pit_view(events, key = id, event_time = event, known_time = known)
+  expect_error(pit_build(spine, view, at = at, features = list(r = pit_recency())))
+})

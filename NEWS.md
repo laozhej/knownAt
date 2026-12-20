@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Test recency with empty and missing event clocks in R and Python (closes #65).
+
 * Add a Python example for backfilled lab results (closes #64).
 * Document the Python development test setup (closes #85).
 * Add a runnable DuckDB example (closes #84).
