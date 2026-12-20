@@ -31,6 +31,8 @@ one day means exactly 86,400 seconds for `POSIXct` data.
 
 ![knownAt demo](man/figures/demo.gif)
 
+[Feast comparison](vignettes/feast-comparison.md)
+
 ## Why two clocks matter
 
 A transaction may happen on Monday but arrive in the warehouse on Thursday.
