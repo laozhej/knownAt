@@ -1,5 +1,6 @@
 # knownAt (development version)
 
+- Add a runnable example to the R `pit_recency()` reference.
 * Add a FAQ explaining event and known time (closes #101).
 * Test median features for all-missing windows (closes #104).
 * Show the doctor command in the README (closes #105).
