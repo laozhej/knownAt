@@ -1,5 +1,6 @@
 # knownAt (development version)
 
+* Test CLI window boundaries (closes #99).
 - Add a runnable example to the R `pit_recency()` reference.
 * Add a FAQ explaining event and known time (closes #101).
 * Test median features for all-missing windows (closes #104).
