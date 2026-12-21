@@ -1,5 +1,7 @@
 # knownAt (development version)
 
+* Show the doctor command in the README (closes #105).
+
 * Add a Python example for backfilled lab results (closes #64).
 * Document the Python development test setup (closes #85).
 * Add a runnable DuckDB example (closes #84).
