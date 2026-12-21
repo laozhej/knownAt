@@ -187,7 +187,14 @@ pit_distinct <- function(column, window = NULL, na_rm = TRUE) {
 
 #' Define a recency feature (days since last eligible event)
 #' @param window Optional fixed lookback duration.
-#' @return A feature specification for [pit_build()].
+#' @return A feature specification for \code{\link{pit_build}}.
+#' @examples
+#' events <- data.frame(id = 1L, event = as.Date(c("2026-01-01", "2026-01-03")),
+#'                      known = as.Date(c("2026-01-01", "2026-01-03")))
+#' view <- pit_view(events, key = id, event_time = event, known_time = known)
+#' spine <- data.frame(id = 1L, at = as.Date(c("2026-01-02", "2026-01-06")))
+#' pit_build(spine, view, at = at, features = list(days = pit_recency()))$days
+#' # 1 3
 #' @export
 pit_recency <- function(window = NULL) {
   new_pit_feature("recency", window = window)
