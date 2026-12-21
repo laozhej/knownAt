@@ -1,5 +1,6 @@
 # knownAt (development version)
 
+* Test recency with empty and missing event clocks in R and Python (closes #65).
 * Link the changelog from the README (closes #103).
 * Test CLI window boundaries (closes #99).
 - Add a runnable example to the R `pit_recency()` reference.

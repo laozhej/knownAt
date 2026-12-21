@@ -435,6 +435,22 @@ def test_recency_without_eligible_events():
         assert np.isnan(result["days"].iloc[0])
 
 
+def test_recency_missing_clocks():
+    from knownat import pit_recency
+
+    events = pd.DataFrame({
+        "id": [1, 1],
+        "event": pd.to_datetime([None, "2026-02-01"]),
+        "known": pd.to_datetime(["2026-01-01", "2026-01-01"]),
+    })
+    spine = pd.DataFrame({"id": [1], "at": pd.to_datetime(["2026-01-10"])})
+    for source in (events.iloc[:0].copy(), events):
+        view = pit_view(source, key="id", event_time="event", known_time="known")
+        result = pit_build(spine, view, at="at", features={"r": pit_recency()},
+                           strict=False)
+        assert np.isnan(result["r"].iloc[0])
+    with pytest.raises(KnownAtError, match="missing keys or clocks"):
+        pit_build(spine, view, at="at", features={"r": pit_recency()})
 def test_cli_build_window_excludes_lower_boundary(tmp_path):
     from knownat.cli import main
 
