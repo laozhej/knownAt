@@ -1,6 +1,13 @@
 # knownAt (development version)
 
 * Add a measured Feast comparison example (closes #68).
+* Test recency with empty and missing event clocks in R and Python (closes #65).
+* Link the changelog from the README (closes #103).
+* Test CLI window boundaries (closes #99).
+- Add a runnable example to the R `pit_recency()` reference.
+* Add a FAQ explaining event and known time (closes #101).
+* Test median features for all-missing windows (closes #104).
+* Show the doctor command in the README (closes #105).
 
 * Add a Python example for backfilled lab results (closes #64).
 * Document the Python development test setup (closes #85).
