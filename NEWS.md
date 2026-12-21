@@ -1,6 +1,8 @@
 # knownAt (development version)
 
 * Add a FAQ explaining event and known time (closes #101).
+* Test median features for all-missing windows (closes #104).
+* Show the doctor command in the README (closes #105).
 
 * Add a Python example for backfilled lab results (closes #64).
 * Document the Python development test setup (closes #85).
