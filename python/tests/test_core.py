@@ -451,3 +451,20 @@ def test_recency_missing_clocks():
         assert np.isnan(result["r"].iloc[0])
     with pytest.raises(KnownAtError, match="missing keys or clocks"):
         pit_build(spine, view, at="at", features={"r": pit_recency()})
+def test_cli_build_window_excludes_lower_boundary(tmp_path):
+    from knownat.cli import main
+
+    events = tmp_path / "events.csv"
+    events.write_text(
+        "id,event,known,amount\n"
+        "1,2026-01-03,2026-01-03,10\n"
+        "1,2026-01-04,2026-01-04,20\n"
+        "1,2026-01-09,2026-01-09,30\n")
+    spine = tmp_path / "spine.csv"
+    spine.write_text("id,at\n1,2026-01-10\n")
+    for days, expected in [(7, 50), (1, 0)]:
+        out = tmp_path / f"out-{days}.csv"
+        assert main(["build", str(events), str(spine), "--key", "id",
+                     "--event-time", "event", "--known-time", "known", "--at", "at",
+                     "--feature", f"total=sum:amount:{days}", "--out", str(out)]) == 0
+        assert pd.read_csv(out)["total"].tolist() == [expected]

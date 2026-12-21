@@ -8,6 +8,8 @@
 [![PyPI](https://img.shields.io/pypi/v/knownat.svg)](https://pypi.org/project/knownat/)
 [![Python](https://github.com/umeshtharukaofficial/knownAt/actions/workflows/python-ci.yml/badge.svg)](https://github.com/umeshtharukaofficial/knownAt/actions/workflows/python-ci.yml)
 
+[Changelog](NEWS.md)
+
 **Your offline metrics are lying to you if your features use facts that had
 not arrived yet.**
 
@@ -54,6 +56,13 @@ future.
 | Use when | Historical event and arrival timestamps both matter. | Building features across related tables with Featuretools and its time index semantics. |
 
 See [Featuretools time handling](https://featuretools.alteryx.com/en/stable/getting_started/handling_time.html).
+
+## FAQ
+
+**How do event time and known time differ?** Event time is when something
+happened; known time is when the system received it. A Monday transaction
+loaded Thursday cannot contribute to a Tuesday prediction. knownAt checks
+both clocks to exclude that late record.
 
 ## Install
 
@@ -186,8 +195,13 @@ The minimum shows the lowest observed amount; the maximum highlights peaks.
 ```bash
 pip install knownat
 knownat scan events.csv --event-time occurred_at --known-time loaded_at --at 2026-01-10
+knownat doctor events.csv --event-time occurred_at --known-time loaded_at
 knownat dashboard events.csv --event-time occurred_at --known-time loaded_at --at 2026-01-10
 ```
+
+The doctor reports missing timestamps, rows known before they occurred, and
+the median and maximum reporting delays in days. Inspect these counts before
+using the file to build features.
 
 The dashboard is one offline HTML file: the share of rows an event-time-only
 join would leak, the reporting-delay distribution, and the audit counts.

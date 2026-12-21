@@ -47,3 +47,17 @@ test_that("recency is missing when no valid event is eligible", {
   view <- pit_view(events, key = id, event_time = event, known_time = known)
   expect_error(pit_build(spine, view, at = at, features = list(r = pit_recency())))
 })
+test_that("median of an all-missing window is NA", {
+  events <- data.frame(
+    id = 1L, event = as.Date("2026-01-01") + 0:1,
+    known = as.Date("2026-01-01") + 0:1, amount = c(NA_real_, NA_real_)
+  )
+  view <- pit_view(events, key = id, event_time = event, known_time = known)
+  spine <- data.frame(id = 1L, at = as.Date("2026-01-04"))
+  expect_no_warning(out <- pit_build(spine, view, at = at, features = list(
+    removed = pit_median(amount, "7 days"),
+    retained = pit_median(amount, "7 days", na_rm = FALSE)
+  )))
+  expect_true(is.na(out$removed))
+  expect_true(is.na(out$retained))
+})
